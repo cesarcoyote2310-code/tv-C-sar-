@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV Cesar</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:sans-serif}
+header{padding:12px;background:#111;font-size:22px;font-weight:bold;text-align:center}
+#player{width:100%;height:55vh;background:#000}
+#lista{padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{padding:12px 16px;border:0;border-radius:10px;background:#1db954;font-size:16px;font-weight:bold}
+input{width:90%;padding:12px;margin:10px 5%;border-radius:10px;border:0}
+</style>
+</head>
+<body>
+<header>📺 TV CESAR</header>
+<video id="player" controls autoplay playsinline></video>
+<input id="url" placeholder="Pega aqui tu link m3u8 y dale Reproducir">
+<div id="lista">
+<button onclick="play('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">Canal Prueba</button>
+<button onclick="reproducir()">Reproducir Link</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+function play(src){
+  var v=document.getElementById('player');
+  if(Hls.isSupported()){var h=new Hls();h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,function(){v.play()})}else{v.src=src;v.play()}
+}
+function reproducir(){play(document.getElementById('url').value)}
+</script>
+</body>
+</html>
