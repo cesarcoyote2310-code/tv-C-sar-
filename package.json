@@ -1,0 +1,14 @@
+{
+  "name": "tv-cesar",
+  "version": "1.0.0",
+  "description": "TV Cesar - Reproductor personal",
+  "scripts": {
+    "build": "tsc && vite build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "hls.js": "^1.5.0"
+  }
+}
